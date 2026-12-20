@@ -89,6 +89,8 @@ const userSchema = S.object()
   .extend(userBaseSchema)
 
 expect(userSchema).type.toHaveProperty('extend')
+expect(userSchema).type.toHaveProperty('without')
+expect(userSchema.without(['username'])).type.toHaveProperty('prop')
 
 expect(userSchema.valueOf()).type.toBe<Object>()
 

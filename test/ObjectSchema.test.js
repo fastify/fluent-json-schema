@@ -862,17 +862,24 @@ describe('ObjectSchema', () => {
       )
     })
 
-    it('throws an error if you append a new prop after extend', () => {
-      assert.throws(
-        () => {
-          const base = S.object()
-          S.object().extend(base).prop('foo')
-        },
-        (err) =>
-          // err instanceof S.FluentSchemaError &&
-          err instanceof TypeError &&
-          err.message === 'S.object(...).extend(...).prop is not a function'
-      )
+    it('returns a schema instance that can be chained', () => {
+      const base = S.object()
+        .prop('one', S.number())
+        .prop('two', S.number())
+
+      const extended = S.object()
+        .prop('three', S.number())
+        .prop('four', S.number())
+        .extend(base)
+        .without(['one'])
+        .prop('five', S.number())
+
+      assert.deepStrictEqual(extended.valueOf().properties, {
+        two: { type: 'number' },
+        three: { type: 'number' },
+        four: { type: 'number' },
+        five: { type: 'number' }
+      })
     })
   })
 
